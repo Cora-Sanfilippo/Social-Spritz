@@ -1,0 +1,65 @@
+.band {
+  overflow: clip;
+  padding-block: 1.4rem;
+  border-block: 1px solid var(--hairline);
+  background: var(--cream);
+  color: var(--navy);
+}
+
+.dark {
+  background: var(--navy);
+  color: var(--cream);
+  border-block: 1px solid var(--hairline-dark);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 36s linear infinite;
+}
+
+.band:hover .track {
+  animation-play-state: paused;
+}
+
+.run {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2rem;
+  padding-inline: 1.1rem;
+}
+
+.name {
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+.fleuron {
+  width: 16px;
+  height: 16px;
+  color: var(--spritz);
+}
+
+.dark .fleuron {
+  color: var(--spritz);
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    flex-wrap: wrap;
+  }
+}

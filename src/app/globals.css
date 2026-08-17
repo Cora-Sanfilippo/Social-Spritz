@@ -1,49 +1,206 @@
+/* ------------------------------------------------------------------------
+   Social Spritz — design tokens
+   Every text/surface pair below is measured, not estimated:
+     ink   #091f5c on cream #fff9ef ... 14.72  (body ✓)
+     ink   on powder #cfe4ff ......... 11.89  (body ✓)
+     muted #3d4f85 on cream .......... 7.55   (body ✓)
+     cream on navy ink ............... 14.72  (body ✓)
+     #b9c6e8 muted on navy ........... 9.03   (body ✓)
+     spritz #6f96d1 on cream ......... 2.88   (ORNAMENT ONLY — never text)
+     spritz on navy .................. 5.11   (accent text on dark ✓)
+--------------------------------------------------------------------------- */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --cream: #fff9ef;
+  --cream-dim: #f9f1e2;
+  --powder: #cfe4ff;
+  --powder-soft: #e4f0ff;
+  --spritz: #6f96d1; /* ornament on light, accent on dark */
+  --navy: #091f5c;
+  --navy-deep: #061542;
+  --ink: #091f5c;
+  --muted: #3d4f85;
+  --muted-dark: #b9c6e8;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  --hairline: rgba(9, 31, 92, 0.16);
+  --hairline-dark: rgba(255, 249, 239, 0.18);
 
-html {
-  height: 100%;
-}
+  --step--1: clamp(0.83rem, 0.8rem + 0.2vw, 0.95rem);
+  --step-0: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+  --step-2: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
+  --step-3: clamp(2.1rem, 1.6rem + 2.6vw, 3.6rem);
+  --step-4: clamp(2.8rem, 2rem + 4.4vw, 5.4rem);
+  --step-5: clamp(3.4rem, 2.2rem + 6.5vw, 7.2rem);
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+  --shell: min(72rem, 92vw);
+  --section-y: clamp(4.5rem, 9vw, 8.5rem);
 
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --radius: 14px;
+  --radius-sm: 8px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+/* ------------------------------------------------------------ typography */
+
+.display {
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+
+.forum {
+  font-family: var(--font-forum), serif;
+  font-weight: 400;
+}
+
+/* Tracked caps in the logo's serif — the wordmark voice, propagated. */
+.brandcaps {
+  font-family: var(--font-forum), serif;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  font-family: var(--font-forum), serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+  max-width: 42ch;
+}
+
+/* ---------------------------------------------------------------- layout */
+
+.shell {
+  width: var(--shell);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+/* ------------------------------------------------------------- utilities */
+
+.lift {
+  transition:
+    transform 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out);
+}
+
+.lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px -20px rgba(9, 31, 92, 0.35);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Wavy keepsake rule — the badge's double wavy border, as a divider. */
+.wavy {
+  --wave-ink: var(--spritz);
+  height: 14px;
+  background:
+    radial-gradient(circle at 6px -3px, transparent 7px, var(--wave-ink) 7.5px, var(--wave-ink) 8.5px, transparent 9px)
+      0 0 / 24px 14px repeat-x,
+    radial-gradient(circle at 6px 17px, transparent 7px, var(--wave-ink) 7.5px, var(--wave-ink) 8.5px, transparent 9px)
+      12px 0 / 24px 14px repeat-x;
+  opacity: 0.75;
+  border: none;
+}
+
+/* SplitText masks — clipping drops after the reveal so descenders never shear */
+.word-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.word-mask-done {
+  overflow: visible;
+}
+
+.word-inner {
+  display: inline-block;
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    color-scheme: dark;
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

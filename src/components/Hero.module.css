@@ -1,0 +1,96 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding-top: clamp(5.5rem, 10vh, 8rem);
+  overflow: clip;
+  background:
+    radial-gradient(60% 50% at 85% 12%, var(--powder-soft) 0%, transparent 65%),
+    radial-gradient(45% 40% at 8% 88%, var(--powder-soft) 0%, transparent 60%),
+    var(--cream);
+}
+
+.inner {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+
+@media (min-width: 60rem) {
+  .inner {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.copy {
+  display: grid;
+  gap: clamp(1.2rem, 2.6vw, 2rem);
+  justify-items: start;
+}
+
+.eyebrow {
+  color: var(--muted);
+}
+
+.title {
+  font-size: var(--step-5);
+  color: var(--navy);
+  display: grid;
+}
+
+.titleLine {
+  display: block;
+}
+
+.titleEm {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.lede {
+  max-width: 38ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+.badgeWrap {
+  display: grid;
+  justify-items: center;
+}
+
+.badgeFloat {
+  will-change: transform;
+}
+
+.badge {
+  width: clamp(220px, 30vw, 420px);
+  height: auto;
+  filter: drop-shadow(0 30px 50px rgba(9, 31, 92, 0.28));
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: 1.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+}
+
+.cueText {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.cueLine {
+  width: 1.5px;
+  height: 44px;
+  background: linear-gradient(var(--spritz), transparent);
+}

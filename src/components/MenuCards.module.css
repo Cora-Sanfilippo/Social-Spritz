@@ -1,0 +1,127 @@
+.section {
+  background: var(--cream);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+@media (min-width: 56rem) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  display: grid;
+  gap: 1.2rem;
+  align-content: start;
+  padding: clamp(1.8rem, 3.5vw, 2.8rem);
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+
+.card:nth-child(4) {
+  background: var(--navy);
+  border-color: transparent;
+}
+
+.card:nth-child(4) .name {
+  color: var(--cream);
+}
+
+.card:nth-child(4) .kind {
+  color: var(--spritz);
+}
+
+.card:nth-child(4) .pour,
+.card:nth-child(4) .body {
+  color: var(--muted-dark);
+}
+
+.card:nth-child(4) .note {
+  border-color: var(--hairline-dark);
+  color: var(--muted-dark);
+}
+
+.cardTop {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.kind {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.name {
+  font-size: var(--step-2);
+  color: var(--navy);
+}
+
+.pour {
+  font-style: italic;
+  font-size: var(--step-1);
+  color: var(--muted);
+}
+
+.body {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.card:nth-child(4) .body {
+  color: var(--muted-dark);
+}
+
+.notes {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.note {
+  font-size: 0.78rem;
+  color: var(--muted);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+}
+
+.flatWrap {
+  display: grid;
+  gap: 1.4rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.flatHead {
+  justify-self: center;
+}
+
+.flat {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem 2.4rem;
+}
+
+.flatItem {
+  font-size: var(--step-1);
+  color: var(--navy);
+}
+
+.flatItem::after {
+  content: "✿";
+  margin-left: 2.4rem;
+  color: var(--spritz);
+  font-size: 0.8em;
+}
+
+.flatItem:last-child::after {
+  content: "";
+  margin: 0;
+}
