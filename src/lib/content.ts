@@ -76,6 +76,13 @@ export const SERVICES_FLAT = [
 
 export type WorkImage = { src: string; alt: string; ratio: string };
 
+export type SpotGame = {
+  prompt: string;
+  find: WorkImage;
+  solved: WorkImage;
+  caption: string;
+};
+
 export type Chapter = {
   slug: string;
   client: string;
@@ -91,6 +98,7 @@ export type Chapter = {
   images: WorkImage[];
   video?: string;
   wide?: WorkImage;
+  spotGame?: SpotGame;
 };
 
 export const CHAPTERS: Chapter[] = [
@@ -109,6 +117,20 @@ export const CHAPTERS: Chapter[] = [
       { src: "/work/bge/wing-day.jpg", alt: "National Chicken Wing Day post", ratio: "9 / 16" },
     ],
     video: "/work/bge/reel.mp4",
+    spotGame: {
+      prompt: "An Egg is hiding in this crowd. A few, actually.",
+      find: {
+        src: "/work/bge/easter-hunt-find.jpg",
+        alt: "Festival crowd photo with small Big Green Egg icons hidden throughout for a spot-the-Egg game",
+        ratio: "4 / 5",
+      },
+      solved: {
+        src: "/work/bge/easter-hunt-solved.jpg",
+        alt: "Same festival photo with every hidden Big Green Egg icon circled",
+        ratio: "4 / 5",
+      },
+      caption: "Easter week scavenger hunt — tap to check your eye",
+    },
   },
   {
     slug: "dues-by-ej",

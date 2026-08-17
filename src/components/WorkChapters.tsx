@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 
 import { CHAPTERS, type Chapter } from "@/lib/content";
 import { Reveal, SplitText } from "./motion-primitives";
+import SpotGame from "./SpotGame";
 import s from "./WorkChapters.module.css";
 
 /* Each chapter wears its client's palette via CSS custom properties.
@@ -120,6 +121,15 @@ function ChapterBlock({ chapter, flip }: { chapter: Chapter; flip: boolean }) {
               />
             </motion.figure>
           ))}
+
+          {chapter.spotGame && (
+            <SpotGame
+              game={chapter.spotGame}
+              frameClassName={`${s.frame} lift`}
+              rotate={(chapter.images.length % 3) - 1 + (flip ? -0.5 : 0.5)}
+              delay={chapter.images.length * 0.07}
+            />
+          )}
         </div>
       </div>
 
