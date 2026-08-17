@@ -7,12 +7,14 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 
 import { NAV } from "@/lib/content";
+import { useBooking } from "./BookingModal";
 import s from "./Nav.module.css";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const path = usePathname();
+  const { open: openBooking } = useBooking();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -48,9 +50,9 @@ export default function Nav() {
               {item.label}
             </Link>
           ))}
-          <Link href="/contact" className={`brandcaps ${s.cta}`}>
+          <button type="button" onClick={openBooking} className={`brandcaps ${s.cta} ${s.ctaBtn}`}>
             Book a consult
-          </Link>
+          </button>
         </nav>
 
         <button
@@ -79,9 +81,16 @@ export default function Nav() {
                 {item.label}
               </Link>
             ))}
-            <Link href="/contact" className={`forum ${s.sheetLink}`}>
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openBooking();
+              }}
+              className={`forum ${s.sheetLink} ${s.sheetLinkBtn}`}
+            >
               Book a consult
-            </Link>
+            </button>
           </motion.nav>
         )}
       </AnimatePresence>

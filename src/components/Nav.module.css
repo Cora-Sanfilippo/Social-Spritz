@@ -86,6 +86,16 @@
   transform: translateY(0);
 }
 
+/* Buttons standing in for what used to be <Link>s — brandcaps/.cta/.sheetLink
+   already set font, color, background, and padding; only reset the leftover
+   UA button chrome. */
+.ctaBtn,
+.sheetLinkBtn {
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
 .cta {
   font-size: 0.78rem;
   color: var(--cream);

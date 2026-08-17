@@ -4,6 +4,7 @@ import { Forum, Lato } from "next/font/google";
 
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { BookingProvider } from "@/components/BookingModal";
 import "./globals.css";
 
 /* Coconat — the brand's heading face (Collletttivo, open license). */
@@ -46,9 +47,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${coconat.variable} ${forum.variable} ${lato.variable}`}>
-        <Nav />
-        <main>{children}</main>
-        <Footer />
+        <BookingProvider>
+          <Nav />
+          <main>{children}</main>
+          <Footer />
+        </BookingProvider>
       </body>
     </html>
   );

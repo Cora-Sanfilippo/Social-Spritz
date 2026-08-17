@@ -7,6 +7,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { CHAPTERS, type Chapter } from "@/lib/content";
 import { Reveal, SplitText } from "./motion-primitives";
 import SpotGame from "./SpotGame";
+import BrowserFrame from "./BrowserFrame";
 import s from "./WorkChapters.module.css";
 
 /* Each chapter wears its client's palette via CSS custom properties.
@@ -135,12 +136,7 @@ function ChapterBlock({ chapter, flip }: { chapter: Chapter; flip: boolean }) {
 
       {chapter.wide && (
         <Reveal className={`shell ${s.wideWrap}`}>
-          <figure className={s.browser}>
-            <span className={s.browserBar} aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
+          <BrowserFrame>
             <Image
               src={chapter.wide.src}
               alt={chapter.wide.alt}
@@ -149,7 +145,7 @@ function ChapterBlock({ chapter, flip }: { chapter: Chapter; flip: boolean }) {
               className={s.wideImg}
               sizes="92vw"
             />
-          </figure>
+          </BrowserFrame>
         </Reveal>
       )}
     </section>

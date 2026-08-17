@@ -1,0 +1,34 @@
+/* Falls back to the global ink/wash pair; inside a WorkChapters section the
+   --wc-* custom properties are in scope and win instead, so each case
+   study's frame still wears its own client palette. */
+
+.browser {
+  border-radius: var(--radius);
+  overflow: clip;
+  border: 1px solid color-mix(in srgb, var(--wc-ink, var(--ink)) 20%, transparent);
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--wc-ink, var(--ink)) 55%, transparent);
+  background: var(--wc-wash, #fff);
+}
+
+.browserBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.65rem 0.9rem;
+  background: color-mix(in srgb, var(--wc-ink, var(--ink)) 10%, var(--wc-wash, #fff));
+  border-bottom: 1px solid color-mix(in srgb, var(--wc-ink, var(--ink)) 14%, transparent);
+}
+
+.browserBar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--wc-ink, var(--ink)) 30%, var(--wc-wash, #fff));
+}
+
+.browserLabel {
+  margin-left: 0.6rem;
+  font-size: 0.66rem;
+  color: var(--wc-muted, var(--muted));
+  letter-spacing: 0.04em;
+}

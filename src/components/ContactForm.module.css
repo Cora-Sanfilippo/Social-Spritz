@@ -46,6 +46,10 @@
 }
 
 .formWrap {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  justify-items: start;
   background: #fff;
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
@@ -53,58 +57,23 @@
   box-shadow: 0 30px 60px -40px rgba(9, 31, 92, 0.4);
 }
 
-.form {
-  display: grid;
-  gap: 1.4rem;
-}
-
-.row {
-  display: grid;
-  gap: 1.4rem;
-}
-
-@media (min-width: 40rem) {
-  .row {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.field {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.label {
-  font-size: 0.68rem;
+.promptLabel {
+  font-size: 0.72rem;
   color: var(--muted);
 }
 
-.input {
-  font: inherit;
+.promptBody {
   color: var(--ink);
-  background: var(--cream);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-sm);
-  padding: 0.85rem 1rem;
-  transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
-}
-
-.input:focus-visible {
-  outline: none;
-  border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgba(111, 150, 209, 0.35);
-}
-
-.textarea {
-  resize: vertical;
-  min-height: 8rem;
+  max-width: 40ch;
+  text-wrap: pretty;
 }
 
 .submit {
-  justify-self: start;
   font-size: 0.8rem;
   color: var(--cream);
   background: var(--navy);
+  border: none;
+  cursor: pointer;
   border-radius: 999px;
   padding: 1rem 2.3rem;
   transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
@@ -115,9 +84,7 @@
   box-shadow: 0 16px 32px -16px rgba(9, 31, 92, 0.55);
 }
 
-.sentNote {
-  color: var(--muted);
-  font-size: var(--step--1);
-  border-left: 3px solid var(--spritz);
-  padding-left: 1rem;
+.submit:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
 }
