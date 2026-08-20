@@ -1,27 +1,18 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import { Forum, Lato } from "next/font/google";
+import { Manrope, Lato } from "next/font/google";
 
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BookingProvider } from "@/components/BookingModal";
 import "./globals.css";
 
-/* Coconat — the brand's heading face (Collletttivo, open license). */
-const coconat = localFont({
-  src: [
-    { path: "../fonts/Coconat-Regular.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/Coconat-Demi.woff2", weight: "500", style: "normal" },
-    { path: "../fonts/Coconat-Bold.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const forum = Forum({
+/* One simple, linear sans covers both headline display and tracked UI caps
+   (nav, buttons, labels) — replaces Coconat + Forum, which read as
+   decorative/hard-to-read at UI sizes. Body copy stays on Lato. */
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-forum",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -46,7 +37,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${coconat.variable} ${forum.variable} ${lato.variable}`}>
+      <body className={`${manrope.variable} ${lato.variable}`}>
         <BookingProvider>
           <Nav />
           <main>{children}</main>

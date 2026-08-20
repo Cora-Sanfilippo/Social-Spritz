@@ -88,30 +88,33 @@ button {
 /* ------------------------------------------------------------ typography */
 
 .display {
-  font-family: var(--font-display), serif;
-  font-weight: 500;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
   line-height: 1.04;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
 .forum {
-  font-family: var(--font-forum), serif;
-  font-weight: 400;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 500;
 }
 
-/* Tracked caps in the logo's serif — the wordmark voice, propagated. */
+/* Tracked caps for UI text — nav, buttons, labels. Same simple sans as
+   .display, just lighter weight and tighter tracking than the old serif
+   wordmark voice; wide tracking on a plain sans reads as gappy, not classy. */
 .brandcaps {
-  font-family: var(--font-forum), serif;
-  font-weight: 400;
-  letter-spacing: 0.22em;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
 .eyebrow {
-  font-family: var(--font-forum), serif;
-  font-size: 0.9rem;
-  letter-spacing: 0.32em;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
 }
