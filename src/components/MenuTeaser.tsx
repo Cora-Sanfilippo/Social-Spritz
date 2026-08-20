@@ -18,8 +18,8 @@ export default function MenuTeaser() {
             Services
           </span>
           <Reveal as="p" delay={0.15} className={s.body}>
-            Every engagement is mixed to order — but these are the four pours
-            most businesses start with.
+            Every engagement is built to order — but these are the four most
+            businesses start with.
           </Reveal>
           <FolkFlower size={64} color="var(--spritz)" className={s.flower} />
         </div>

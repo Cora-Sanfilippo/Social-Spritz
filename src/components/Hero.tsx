@@ -73,7 +73,7 @@ export default function Hero() {
       </div>
 
       <Reveal delay={0.8} className={s.scrollCue}>
-        <span className={`brandcaps ${s.cueText}`}>Pour it out</span>
+        <span className={`brandcaps ${s.cueText}`}>See what's next</span>
         <span className={s.cueLine} aria-hidden="true" />
       </Reveal>
     </section>

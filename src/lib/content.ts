@@ -25,37 +25,38 @@ export const NAV = [
 ];
 
 /* --------------------------------------------------------------- services
-   Tiers wear cocktail names — the brand's own conceit. No public pricing,
-   so the menu sells the shape of the engagement, not a number. */
+   Tiers wear short, memorable names — not literal service-tier jargon. No
+   public pricing, so the menu sells the shape of the engagement, not a
+   number. */
 
 export const MENU = [
   {
     name: "The Spritz",
     kind: "Social media management",
-    pour: "The signature. Always bubbly, never flat.",
+    pour: "The signature. Always fresh, never quiet.",
     body: "Full-service management of your channels — strategy, content calendar, posting, captions, community replies, and a monthly read on what worked. You stay open; your feed stays alive.",
     notes: ["Content calendar", "Posting & scheduling", "Captions & community", "Monthly recap"],
   },
   {
-    name: "The Martini",
+    name: "The Spotlight",
     kind: "Content creation",
     pour: "Strong, clean, and dressed to be seen.",
     body: "Shoot days and edit weeks. Photo, short-form video, reels, stories, and the graphics between them — produced in your voice and sized for every platform you live on.",
     notes: ["Photo & reels", "Story sets", "Graphic design", "Photo editing"],
   },
   {
-    name: "The French 75",
+    name: "The Blueprint",
     kind: "Brand & web",
-    pour: "Champagne backbone. It lifts everything else.",
+    pour: "The structural layer. It lifts everything else.",
     body: "Brand strategy, copywriting, and websites that hold the whole look together — from voice guidelines to a site you can actually maintain after launch.",
     notes: ["Brand strategy", "Copywriting", "Web design", "Site maintenance"],
   },
   {
-    name: "Create Your Own Cocktail",
+    name: "Build Your Own Blend",
     kind: "Custom engagements",
-    pour: "Tell us the occasion. We'll build the pour.",
-    body: "Every business drinks differently. Mix management with a launch sprint, add a shoot day, fold in a website refresh — built around what your season actually needs.",
-    notes: ["Launch sprints", "Shoot days", "Audits & strategy", "Anything above, mixed"],
+    pour: "Tell us the occasion. We'll build the mix.",
+    body: "Every business runs differently. Combine management with a launch sprint, add a shoot day, fold in a website refresh — built around what your season actually needs.",
+    notes: ["Launch sprints", "Shoot days", "Audits & strategy", "Anything above, combined"],
   },
 ];
 
@@ -253,17 +254,17 @@ export const PROCESS = [
   {
     step: "02",
     name: "The recipe",
-    body: "Strategy before content. Voice, pillars, cadence, and a calendar you can see — agreed on before anything gets poured.",
+    body: "Strategy before content. Voice, pillars, cadence, and a calendar you can see — agreed on before anything goes live.",
   },
   {
     step: "03",
-    name: "The pour",
+    name: "The launch",
     body: "Content goes live. Shoots happen, captions ship, stories run — while you run the business.",
   },
   {
     step: "04",
-    name: "The toast",
-    body: "A monthly look at what worked and what's next. Adjust the mix, keep what lands, raise the bar.",
+    name: "The recap",
+    body: "A monthly look at what worked and what's next. Keep what lands, adjust what doesn't, raise the bar.",
   },
 ];
 

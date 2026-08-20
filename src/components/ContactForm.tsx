@@ -36,7 +36,7 @@ export default function ContactForm() {
           <p className={`brandcaps ${s.promptLabel}`}>Ready when you are</p>
           <p className={s.promptBody}>
             A couple minutes tells us what you do, where you post today, and
-            what feels stuck — then we pour a plan around it.
+            what feels stuck — then we build a plan around it.
           </p>
           <button type="button" onClick={open} className={`brandcaps ${s.submit}`}>
             Open the booking form

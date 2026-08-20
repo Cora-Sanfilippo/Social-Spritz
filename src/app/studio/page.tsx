@@ -28,8 +28,8 @@ export default function StudioPage() {
       <PageHero
         eyebrow="The studio"
         title="Small studio,"
-        em="strong pour."
-        lede="Social Spritz exists because good brands were getting watered down by volume shops. This one stays small enough to care."
+        em="close attention."
+        lede="Social Spritz exists because good brands were getting lost in volume shops. This one stays small enough to care."
       />
 
       <section className={`section ${s.story}`} aria-labelledby="story-t">
@@ -61,8 +61,8 @@ export default function StudioPage() {
             </Reveal>
             <Reveal as="p" delay={0.18} className={s.para}>
               The name is the promise. A spritz is light, bright, and social —
-              but it only works if someone measures the pour. That's the whole
-              philosophy: celebratory on the surface, exacting underneath.
+              but it only works if someone gets the details right. That's the
+              whole philosophy: playful on the surface, exacting underneath.
             </Reveal>
 
             <dl className={s.facts}>

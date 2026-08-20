@@ -6,7 +6,7 @@ import { Reveal, SplitText } from "./motion-primitives";
 import s from "./CTA.module.css";
 
 export default function CTA({
-  heading = "Let's find your pour.",
+  heading = "Let's find your fit.",
   lede = "A no-pressure consult about your brand, your channels, and what showing up well would change.",
 }: {
   heading?: string;

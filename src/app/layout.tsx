@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s — Social Spritz",
   },
   description:
-    "A boutique social media and content studio in Atlanta. Social management, content creation, brand strategy, and web design — poured with care, never one-size-fits-all.",
+    "A boutique social media and content studio in Atlanta. Social management, content creation, brand strategy, and web design — delivered with care, never one-size-fits-all.",
 };
 
 export default function RootLayout({

@@ -6,7 +6,7 @@ import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Book a consult with Social Spritz — a boutique social & content studio in Atlanta. Tell us about your business and we'll pour accordingly.",
+    "Book a consult with Social Spritz — a boutique social & content studio in Atlanta. Tell us about your business and we'll plan accordingly.",
 };
 
 export default function ContactPage() {
